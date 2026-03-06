@@ -2,7 +2,8 @@ syntax = "proto3";
 
 package click_packet;
 
-option go_package = "./click_packet";
+
+option go_package = "github.com/Flightmate/Flightmate-Stream-Protobuf/click_packet";
 
 message Click_Packet {
 
@@ -10,11 +11,13 @@ message Click_Packet {
         string from = 1;
         string to = 2;
         string date = 3;
+        repeated string allDepartureIatas = 4;
+        repeated string allDestinationIatas = 5;
     }
 
     message Clicked {
         string agentCode = 1;
-        uint32 price = 2;
+        float price = 2;
     }
 
     string showresultId = 1;
@@ -29,8 +32,6 @@ message Click_Packet {
     string from = 10;
     string tripType = 11;
     string domain = 12;
-    bool isBaggageIncluded = 13;
-    bool isCabinBaggageIncluded = 18;
     repeated Legs legs = 14;
     string device = 15;
     Clicked clicked = 16;
