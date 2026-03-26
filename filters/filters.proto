@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package filters;
+
+option go_package = "github.com/Flightmate/Flightmate-Stream-Protobuf/filters";
+
+message Filters {
+    optional bool baggageIncluded = 1;
+    optional bool changesAirport = 3;
+
+    message UintList {
+        repeated uint32 values = 1;
+    }
+    optional UintList airportWaitTime = 5;
+
+    optional bool climateCompensated = 6;
+    optional bool youthTicket = 7;
+    optional bool cabinBaggageIncluded = 8;
+
+    message StringList {
+        repeated string values = 1;
+    }
+    optional StringList airportDepartures = 10;
+    optional StringList airportArrivals = 11;
+    optional StringList airportStops = 12;
+
+    optional StringList enabledAirlines = 13;
+
+    message TimeFilter {
+        optional uint32 tripIndex = 1;
+        uint32 start = 2;
+        uint32 end = 3;
+    }
+    message TimeFilterList {
+        repeated TimeFilter values = 1;
+    }
+    optional TimeFilterList departureTime = 14;
+    optional TimeFilterList arrivalTime = 15;
+
+    optional float price = 16;
+    optional uint32 traveltime = 17;
+    optional uint32 numStops = 18;
+
+    optional StringList enabledAgents = 19;
+
+    optional bool flexTicket = 21;
+}

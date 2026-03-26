@@ -2,7 +2,9 @@ syntax = "proto3";
 
 package search_packet;
 
-option go_package = "./search_packet";
+import "filters/filters.proto";
+
+option go_package = "github.com/Flightmate/Flightmate-Stream-Protobuf/search_packet";
 
 message Search_Packet {
 
@@ -10,11 +12,13 @@ message Search_Packet {
         string from = 1;
         string to = 2;
         string date = 3;
+        repeated string allDepartureIatas = 4;
+        repeated string allDestinationIatas = 5;
     }
 
     message Agents {
-        string code = 1;
-        uint32 price = 2;
+        string agent = 1;
+        float price = 2;
     }
 
     message Segments {
@@ -48,9 +52,8 @@ message Search_Packet {
     string from = 10;
     string tripType = 11;
     string domain = 12;
-    bool isBaggageIncluded = 13;
-    bool isCabinBaggageIncluded = 17;
     repeated Legs legs = 14;
     string device = 15;
     repeated Flights flights = 16;
+    filters.Filters filters = 18;
 }

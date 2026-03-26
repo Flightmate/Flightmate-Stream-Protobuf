@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.9
 // 	protoc        v6.32.0
-// source: click_packet.proto
+// source: click_packet/click_packet.proto
 
 package click_packet
 
@@ -22,32 +22,30 @@ const (
 )
 
 type Click_Packet struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	ShowresultId           string                 `protobuf:"bytes,1,opt,name=showresultId,proto3" json:"showresultId,omitempty"`
-	LeaveDate              string                 `protobuf:"bytes,2,opt,name=leaveDate,proto3" json:"leaveDate,omitempty"`
-	HomeDate               string                 `protobuf:"bytes,3,opt,name=homeDate,proto3" json:"homeDate,omitempty"`
-	Adults                 uint32                 `protobuf:"varint,4,opt,name=adults,proto3" json:"adults,omitempty"`
-	ChildrenAges           string                 `protobuf:"bytes,5,opt,name=childrenAges,proto3" json:"childrenAges,omitempty"`
-	YouthAges              string                 `protobuf:"bytes,6,opt,name=youthAges,proto3" json:"youthAges,omitempty"`
-	TicketType             string                 `protobuf:"bytes,7,opt,name=ticketType,proto3" json:"ticketType,omitempty"`
-	SearchTimestamp        string                 `protobuf:"bytes,8,opt,name=searchTimestamp,proto3" json:"searchTimestamp,omitempty"`
-	To                     string                 `protobuf:"bytes,9,opt,name=to,proto3" json:"to,omitempty"`
-	From                   string                 `protobuf:"bytes,10,opt,name=from,proto3" json:"from,omitempty"`
-	TripType               string                 `protobuf:"bytes,11,opt,name=tripType,proto3" json:"tripType,omitempty"`
-	Domain                 string                 `protobuf:"bytes,12,opt,name=domain,proto3" json:"domain,omitempty"`
-	IsBaggageIncluded      bool                   `protobuf:"varint,13,opt,name=isBaggageIncluded,proto3" json:"isBaggageIncluded,omitempty"`
-	IsCabinBaggageIncluded bool                   `protobuf:"varint,18,opt,name=isCabinBaggageIncluded,proto3" json:"isCabinBaggageIncluded,omitempty"`
-	Legs                   []*Click_Packet_Legs   `protobuf:"bytes,14,rep,name=legs,proto3" json:"legs,omitempty"`
-	Device                 string                 `protobuf:"bytes,15,opt,name=device,proto3" json:"device,omitempty"`
-	Clicked                *Click_Packet_Clicked  `protobuf:"bytes,16,opt,name=clicked,proto3" json:"clicked,omitempty"`
-	SearchIdentifier       string                 `protobuf:"bytes,17,opt,name=searchIdentifier,proto3" json:"searchIdentifier,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ShowresultId     string                 `protobuf:"bytes,1,opt,name=showresultId,proto3" json:"showresultId,omitempty"`
+	LeaveDate        string                 `protobuf:"bytes,2,opt,name=leaveDate,proto3" json:"leaveDate,omitempty"`
+	HomeDate         string                 `protobuf:"bytes,3,opt,name=homeDate,proto3" json:"homeDate,omitempty"`
+	Adults           uint32                 `protobuf:"varint,4,opt,name=adults,proto3" json:"adults,omitempty"`
+	ChildrenAges     string                 `protobuf:"bytes,5,opt,name=childrenAges,proto3" json:"childrenAges,omitempty"`
+	YouthAges        string                 `protobuf:"bytes,6,opt,name=youthAges,proto3" json:"youthAges,omitempty"`
+	TicketType       string                 `protobuf:"bytes,7,opt,name=ticketType,proto3" json:"ticketType,omitempty"`
+	SearchTimestamp  string                 `protobuf:"bytes,8,opt,name=searchTimestamp,proto3" json:"searchTimestamp,omitempty"`
+	To               string                 `protobuf:"bytes,9,opt,name=to,proto3" json:"to,omitempty"`
+	From             string                 `protobuf:"bytes,10,opt,name=from,proto3" json:"from,omitempty"`
+	TripType         string                 `protobuf:"bytes,11,opt,name=tripType,proto3" json:"tripType,omitempty"`
+	Domain           string                 `protobuf:"bytes,12,opt,name=domain,proto3" json:"domain,omitempty"`
+	Legs             []*Click_Packet_Legs   `protobuf:"bytes,14,rep,name=legs,proto3" json:"legs,omitempty"`
+	Device           string                 `protobuf:"bytes,15,opt,name=device,proto3" json:"device,omitempty"`
+	Clicked          *Click_Packet_Clicked  `protobuf:"bytes,16,opt,name=clicked,proto3" json:"clicked,omitempty"`
+	SearchIdentifier string                 `protobuf:"bytes,17,opt,name=searchIdentifier,proto3" json:"searchIdentifier,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Click_Packet) Reset() {
 	*x = Click_Packet{}
-	mi := &file_click_packet_proto_msgTypes[0]
+	mi := &file_click_packet_click_packet_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -59,7 +57,7 @@ func (x *Click_Packet) String() string {
 func (*Click_Packet) ProtoMessage() {}
 
 func (x *Click_Packet) ProtoReflect() protoreflect.Message {
-	mi := &file_click_packet_proto_msgTypes[0]
+	mi := &file_click_packet_click_packet_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -72,7 +70,7 @@ func (x *Click_Packet) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Click_Packet.ProtoReflect.Descriptor instead.
 func (*Click_Packet) Descriptor() ([]byte, []int) {
-	return file_click_packet_proto_rawDescGZIP(), []int{0}
+	return file_click_packet_click_packet_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Click_Packet) GetShowresultId() string {
@@ -159,20 +157,6 @@ func (x *Click_Packet) GetDomain() string {
 	return ""
 }
 
-func (x *Click_Packet) GetIsBaggageIncluded() bool {
-	if x != nil {
-		return x.IsBaggageIncluded
-	}
-	return false
-}
-
-func (x *Click_Packet) GetIsCabinBaggageIncluded() bool {
-	if x != nil {
-		return x.IsCabinBaggageIncluded
-	}
-	return false
-}
-
 func (x *Click_Packet) GetLegs() []*Click_Packet_Legs {
 	if x != nil {
 		return x.Legs
@@ -202,17 +186,19 @@ func (x *Click_Packet) GetSearchIdentifier() string {
 }
 
 type Click_Packet_Legs struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	From          string                 `protobuf:"bytes,1,opt,name=from,proto3" json:"from,omitempty"`
-	To            string                 `protobuf:"bytes,2,opt,name=to,proto3" json:"to,omitempty"`
-	Date          string                 `protobuf:"bytes,3,opt,name=date,proto3" json:"date,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	From                string                 `protobuf:"bytes,1,opt,name=from,proto3" json:"from,omitempty"`
+	To                  string                 `protobuf:"bytes,2,opt,name=to,proto3" json:"to,omitempty"`
+	Date                string                 `protobuf:"bytes,3,opt,name=date,proto3" json:"date,omitempty"`
+	AllDepartureIatas   []string               `protobuf:"bytes,4,rep,name=allDepartureIatas,proto3" json:"allDepartureIatas,omitempty"`
+	AllDestinationIatas []string               `protobuf:"bytes,5,rep,name=allDestinationIatas,proto3" json:"allDestinationIatas,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *Click_Packet_Legs) Reset() {
 	*x = Click_Packet_Legs{}
-	mi := &file_click_packet_proto_msgTypes[1]
+	mi := &file_click_packet_click_packet_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -224,7 +210,7 @@ func (x *Click_Packet_Legs) String() string {
 func (*Click_Packet_Legs) ProtoMessage() {}
 
 func (x *Click_Packet_Legs) ProtoReflect() protoreflect.Message {
-	mi := &file_click_packet_proto_msgTypes[1]
+	mi := &file_click_packet_click_packet_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -237,7 +223,7 @@ func (x *Click_Packet_Legs) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Click_Packet_Legs.ProtoReflect.Descriptor instead.
 func (*Click_Packet_Legs) Descriptor() ([]byte, []int) {
-	return file_click_packet_proto_rawDescGZIP(), []int{0, 0}
+	return file_click_packet_click_packet_proto_rawDescGZIP(), []int{0, 0}
 }
 
 func (x *Click_Packet_Legs) GetFrom() string {
@@ -261,17 +247,31 @@ func (x *Click_Packet_Legs) GetDate() string {
 	return ""
 }
 
+func (x *Click_Packet_Legs) GetAllDepartureIatas() []string {
+	if x != nil {
+		return x.AllDepartureIatas
+	}
+	return nil
+}
+
+func (x *Click_Packet_Legs) GetAllDestinationIatas() []string {
+	if x != nil {
+		return x.AllDestinationIatas
+	}
+	return nil
+}
+
 type Click_Packet_Clicked struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AgentCode     string                 `protobuf:"bytes,1,opt,name=agentCode,proto3" json:"agentCode,omitempty"`
-	Price         uint32                 `protobuf:"varint,2,opt,name=price,proto3" json:"price,omitempty"`
+	Price         float32                `protobuf:"fixed32,2,opt,name=price,proto3" json:"price,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Click_Packet_Clicked) Reset() {
 	*x = Click_Packet_Clicked{}
-	mi := &file_click_packet_proto_msgTypes[2]
+	mi := &file_click_packet_click_packet_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -283,7 +283,7 @@ func (x *Click_Packet_Clicked) String() string {
 func (*Click_Packet_Clicked) ProtoMessage() {}
 
 func (x *Click_Packet_Clicked) ProtoReflect() protoreflect.Message {
-	mi := &file_click_packet_proto_msgTypes[2]
+	mi := &file_click_packet_click_packet_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -296,7 +296,7 @@ func (x *Click_Packet_Clicked) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Click_Packet_Clicked.ProtoReflect.Descriptor instead.
 func (*Click_Packet_Clicked) Descriptor() ([]byte, []int) {
-	return file_click_packet_proto_rawDescGZIP(), []int{0, 1}
+	return file_click_packet_click_packet_proto_rawDescGZIP(), []int{0, 1}
 }
 
 func (x *Click_Packet_Clicked) GetAgentCode() string {
@@ -306,18 +306,18 @@ func (x *Click_Packet_Clicked) GetAgentCode() string {
 	return ""
 }
 
-func (x *Click_Packet_Clicked) GetPrice() uint32 {
+func (x *Click_Packet_Clicked) GetPrice() float32 {
 	if x != nil {
 		return x.Price
 	}
 	return 0
 }
 
-var File_click_packet_proto protoreflect.FileDescriptor
+var File_click_packet_click_packet_proto protoreflect.FileDescriptor
 
-const file_click_packet_proto_rawDesc = "" +
+const file_click_packet_click_packet_proto_rawDesc = "" +
 	"\n" +
-	"\x12click_packet.proto\x12\fclick_packet\"\x84\x06\n" +
+	"\x1fclick_packet/click_packet.proto\x12\fclick_packet\"\xff\x05\n" +
 	"\fClick_Packet\x12\"\n" +
 	"\fshowresultId\x18\x01 \x01(\tR\fshowresultId\x12\x1c\n" +
 	"\tleaveDate\x18\x02 \x01(\tR\tleaveDate\x12\x1a\n" +
@@ -333,40 +333,40 @@ const file_click_packet_proto_rawDesc = "" +
 	"\x04from\x18\n" +
 	" \x01(\tR\x04from\x12\x1a\n" +
 	"\btripType\x18\v \x01(\tR\btripType\x12\x16\n" +
-	"\x06domain\x18\f \x01(\tR\x06domain\x12,\n" +
-	"\x11isBaggageIncluded\x18\r \x01(\bR\x11isBaggageIncluded\x126\n" +
-	"\x16isCabinBaggageIncluded\x18\x12 \x01(\bR\x16isCabinBaggageIncluded\x123\n" +
+	"\x06domain\x18\f \x01(\tR\x06domain\x123\n" +
 	"\x04legs\x18\x0e \x03(\v2\x1f.click_packet.Click_Packet.LegsR\x04legs\x12\x16\n" +
 	"\x06device\x18\x0f \x01(\tR\x06device\x12<\n" +
 	"\aclicked\x18\x10 \x01(\v2\".click_packet.Click_Packet.ClickedR\aclicked\x12*\n" +
-	"\x10searchIdentifier\x18\x11 \x01(\tR\x10searchIdentifier\x1a>\n" +
+	"\x10searchIdentifier\x18\x11 \x01(\tR\x10searchIdentifier\x1a\x9e\x01\n" +
 	"\x04Legs\x12\x12\n" +
 	"\x04from\x18\x01 \x01(\tR\x04from\x12\x0e\n" +
 	"\x02to\x18\x02 \x01(\tR\x02to\x12\x12\n" +
-	"\x04date\x18\x03 \x01(\tR\x04date\x1a=\n" +
+	"\x04date\x18\x03 \x01(\tR\x04date\x12,\n" +
+	"\x11allDepartureIatas\x18\x04 \x03(\tR\x11allDepartureIatas\x120\n" +
+	"\x13allDestinationIatas\x18\x05 \x03(\tR\x13allDestinationIatas\x1a=\n" +
 	"\aClicked\x12\x1c\n" +
 	"\tagentCode\x18\x01 \x01(\tR\tagentCode\x12\x14\n" +
-	"\x05price\x18\x02 \x01(\rR\x05priceB\x10Z\x0e./click_packetb\x06proto3"
+	"\x05price\x18\x02 \x01(\x02R\x05priceB?Z=github.com/Flightmate/Flightmate-Stream-Protobuf/click_packetb\x06proto3"
 
 var (
-	file_click_packet_proto_rawDescOnce sync.Once
-	file_click_packet_proto_rawDescData []byte
+	file_click_packet_click_packet_proto_rawDescOnce sync.Once
+	file_click_packet_click_packet_proto_rawDescData []byte
 )
 
-func file_click_packet_proto_rawDescGZIP() []byte {
-	file_click_packet_proto_rawDescOnce.Do(func() {
-		file_click_packet_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_click_packet_proto_rawDesc), len(file_click_packet_proto_rawDesc)))
+func file_click_packet_click_packet_proto_rawDescGZIP() []byte {
+	file_click_packet_click_packet_proto_rawDescOnce.Do(func() {
+		file_click_packet_click_packet_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_click_packet_click_packet_proto_rawDesc), len(file_click_packet_click_packet_proto_rawDesc)))
 	})
-	return file_click_packet_proto_rawDescData
+	return file_click_packet_click_packet_proto_rawDescData
 }
 
-var file_click_packet_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_click_packet_proto_goTypes = []any{
+var file_click_packet_click_packet_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_click_packet_click_packet_proto_goTypes = []any{
 	(*Click_Packet)(nil),         // 0: click_packet.Click_Packet
 	(*Click_Packet_Legs)(nil),    // 1: click_packet.Click_Packet.Legs
 	(*Click_Packet_Clicked)(nil), // 2: click_packet.Click_Packet.Clicked
 }
-var file_click_packet_proto_depIdxs = []int32{
+var file_click_packet_click_packet_proto_depIdxs = []int32{
 	1, // 0: click_packet.Click_Packet.legs:type_name -> click_packet.Click_Packet.Legs
 	2, // 1: click_packet.Click_Packet.clicked:type_name -> click_packet.Click_Packet.Clicked
 	2, // [2:2] is the sub-list for method output_type
@@ -376,26 +376,26 @@ var file_click_packet_proto_depIdxs = []int32{
 	0, // [0:2] is the sub-list for field type_name
 }
 
-func init() { file_click_packet_proto_init() }
-func file_click_packet_proto_init() {
-	if File_click_packet_proto != nil {
+func init() { file_click_packet_click_packet_proto_init() }
+func file_click_packet_click_packet_proto_init() {
+	if File_click_packet_click_packet_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_click_packet_proto_rawDesc), len(file_click_packet_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_click_packet_click_packet_proto_rawDesc), len(file_click_packet_click_packet_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_click_packet_proto_goTypes,
-		DependencyIndexes: file_click_packet_proto_depIdxs,
-		MessageInfos:      file_click_packet_proto_msgTypes,
+		GoTypes:           file_click_packet_click_packet_proto_goTypes,
+		DependencyIndexes: file_click_packet_click_packet_proto_depIdxs,
+		MessageInfos:      file_click_packet_click_packet_proto_msgTypes,
 	}.Build()
-	File_click_packet_proto = out.File
-	file_click_packet_proto_goTypes = nil
-	file_click_packet_proto_depIdxs = nil
+	File_click_packet_click_packet_proto = out.File
+	file_click_packet_click_packet_proto_goTypes = nil
+	file_click_packet_click_packet_proto_depIdxs = nil
 }
