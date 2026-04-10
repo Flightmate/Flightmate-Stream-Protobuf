@@ -186,14 +186,12 @@ func (x *Click_Packet) GetSearchIdentifier() string {
 }
 
 type Click_Packet_Legs struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	From                string                 `protobuf:"bytes,1,opt,name=from,proto3" json:"from,omitempty"`
-	To                  string                 `protobuf:"bytes,2,opt,name=to,proto3" json:"to,omitempty"`
-	Date                string                 `protobuf:"bytes,3,opt,name=date,proto3" json:"date,omitempty"`
-	AllDepartureIatas   []string               `protobuf:"bytes,4,rep,name=allDepartureIatas,proto3" json:"allDepartureIatas,omitempty"`
-	AllDestinationIatas []string               `protobuf:"bytes,5,rep,name=allDestinationIatas,proto3" json:"allDestinationIatas,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	From          []string               `protobuf:"bytes,1,rep,name=from,proto3" json:"from,omitempty"`
+	To            []string               `protobuf:"bytes,2,rep,name=to,proto3" json:"to,omitempty"`
+	Date          string                 `protobuf:"bytes,3,opt,name=date,proto3" json:"date,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Click_Packet_Legs) Reset() {
@@ -226,18 +224,18 @@ func (*Click_Packet_Legs) Descriptor() ([]byte, []int) {
 	return file_click_packet_click_packet_proto_rawDescGZIP(), []int{0, 0}
 }
 
-func (x *Click_Packet_Legs) GetFrom() string {
+func (x *Click_Packet_Legs) GetFrom() []string {
 	if x != nil {
 		return x.From
 	}
-	return ""
+	return nil
 }
 
-func (x *Click_Packet_Legs) GetTo() string {
+func (x *Click_Packet_Legs) GetTo() []string {
 	if x != nil {
 		return x.To
 	}
-	return ""
+	return nil
 }
 
 func (x *Click_Packet_Legs) GetDate() string {
@@ -245,20 +243,6 @@ func (x *Click_Packet_Legs) GetDate() string {
 		return x.Date
 	}
 	return ""
-}
-
-func (x *Click_Packet_Legs) GetAllDepartureIatas() []string {
-	if x != nil {
-		return x.AllDepartureIatas
-	}
-	return nil
-}
-
-func (x *Click_Packet_Legs) GetAllDestinationIatas() []string {
-	if x != nil {
-		return x.AllDestinationIatas
-	}
-	return nil
 }
 
 type Click_Packet_Clicked struct {
@@ -317,7 +301,7 @@ var File_click_packet_click_packet_proto protoreflect.FileDescriptor
 
 const file_click_packet_click_packet_proto_rawDesc = "" +
 	"\n" +
-	"\x1fclick_packet/click_packet.proto\x12\fclick_packet\"\xff\x05\n" +
+	"\x1fclick_packet/click_packet.proto\x12\fclick_packet\"\x9e\x05\n" +
 	"\fClick_Packet\x12\"\n" +
 	"\fshowresultId\x18\x01 \x01(\tR\fshowresultId\x12\x1c\n" +
 	"\tleaveDate\x18\x02 \x01(\tR\tleaveDate\x12\x1a\n" +
@@ -337,13 +321,11 @@ const file_click_packet_click_packet_proto_rawDesc = "" +
 	"\x04legs\x18\x0e \x03(\v2\x1f.click_packet.Click_Packet.LegsR\x04legs\x12\x16\n" +
 	"\x06device\x18\x0f \x01(\tR\x06device\x12<\n" +
 	"\aclicked\x18\x10 \x01(\v2\".click_packet.Click_Packet.ClickedR\aclicked\x12*\n" +
-	"\x10searchIdentifier\x18\x11 \x01(\tR\x10searchIdentifier\x1a\x9e\x01\n" +
+	"\x10searchIdentifier\x18\x11 \x01(\tR\x10searchIdentifier\x1a>\n" +
 	"\x04Legs\x12\x12\n" +
-	"\x04from\x18\x01 \x01(\tR\x04from\x12\x0e\n" +
-	"\x02to\x18\x02 \x01(\tR\x02to\x12\x12\n" +
-	"\x04date\x18\x03 \x01(\tR\x04date\x12,\n" +
-	"\x11allDepartureIatas\x18\x04 \x03(\tR\x11allDepartureIatas\x120\n" +
-	"\x13allDestinationIatas\x18\x05 \x03(\tR\x13allDestinationIatas\x1a=\n" +
+	"\x04from\x18\x01 \x03(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x02 \x03(\tR\x02to\x12\x12\n" +
+	"\x04date\x18\x03 \x01(\tR\x04date\x1a=\n" +
 	"\aClicked\x12\x1c\n" +
 	"\tagentCode\x18\x01 \x01(\tR\tagentCode\x12\x14\n" +
 	"\x05price\x18\x02 \x01(\x02R\x05priceB?Z=github.com/Flightmate/Flightmate-Stream-Protobuf/click_packetb\x06proto3"

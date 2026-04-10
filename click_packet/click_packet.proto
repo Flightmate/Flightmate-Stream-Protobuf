@@ -8,11 +8,9 @@ option go_package = "github.com/Flightmate/Flightmate-Stream-Protobuf/click_pack
 message Click_Packet {
 
     message Legs {
-        string from = 1;
-        string to = 2;
+        repeated string from = 1;
+        repeated string to = 2;
         string date = 3;
-        repeated string allDepartureIatas = 4;
-        repeated string allDestinationIatas = 5;
     }
 
     message Clicked {
