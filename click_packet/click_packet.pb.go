@@ -27,13 +27,13 @@ type Click_Packet struct {
 	LeaveDate        string                 `protobuf:"bytes,2,opt,name=leaveDate,proto3" json:"leaveDate,omitempty"`
 	HomeDate         string                 `protobuf:"bytes,3,opt,name=homeDate,proto3" json:"homeDate,omitempty"`
 	Adults           uint32                 `protobuf:"varint,4,opt,name=adults,proto3" json:"adults,omitempty"`
-	ChildrenAges     string                 `protobuf:"bytes,5,opt,name=childrenAges,proto3" json:"childrenAges,omitempty"`
-	YouthAges        string                 `protobuf:"bytes,6,opt,name=youthAges,proto3" json:"youthAges,omitempty"`
-	TicketType       string                 `protobuf:"bytes,7,opt,name=ticketType,proto3" json:"ticketType,omitempty"`
+	ChildrenAges     []uint32               `protobuf:"varint,5,rep,packed,name=childrenAges,proto3" json:"childrenAges,omitempty"`
+	YouthAges        []uint32               `protobuf:"varint,6,rep,packed,name=youthAges,proto3" json:"youthAges,omitempty"`
+	TicketType       uint32                 `protobuf:"varint,7,opt,name=ticketType,proto3" json:"ticketType,omitempty"`
 	SearchTimestamp  string                 `protobuf:"bytes,8,opt,name=searchTimestamp,proto3" json:"searchTimestamp,omitempty"`
 	To               string                 `protobuf:"bytes,9,opt,name=to,proto3" json:"to,omitempty"`
 	From             string                 `protobuf:"bytes,10,opt,name=from,proto3" json:"from,omitempty"`
-	TripType         string                 `protobuf:"bytes,11,opt,name=tripType,proto3" json:"tripType,omitempty"`
+	TripType         uint32                 `protobuf:"varint,11,opt,name=tripType,proto3" json:"tripType,omitempty"`
 	Domain           string                 `protobuf:"bytes,12,opt,name=domain,proto3" json:"domain,omitempty"`
 	Legs             []*Click_Packet_Legs   `protobuf:"bytes,14,rep,name=legs,proto3" json:"legs,omitempty"`
 	Device           string                 `protobuf:"bytes,15,opt,name=device,proto3" json:"device,omitempty"`
@@ -101,25 +101,25 @@ func (x *Click_Packet) GetAdults() uint32 {
 	return 0
 }
 
-func (x *Click_Packet) GetChildrenAges() string {
+func (x *Click_Packet) GetChildrenAges() []uint32 {
 	if x != nil {
 		return x.ChildrenAges
 	}
-	return ""
+	return nil
 }
 
-func (x *Click_Packet) GetYouthAges() string {
+func (x *Click_Packet) GetYouthAges() []uint32 {
 	if x != nil {
 		return x.YouthAges
 	}
-	return ""
+	return nil
 }
 
-func (x *Click_Packet) GetTicketType() string {
+func (x *Click_Packet) GetTicketType() uint32 {
 	if x != nil {
 		return x.TicketType
 	}
-	return ""
+	return 0
 }
 
 func (x *Click_Packet) GetSearchTimestamp() string {
@@ -143,11 +143,11 @@ func (x *Click_Packet) GetFrom() string {
 	return ""
 }
 
-func (x *Click_Packet) GetTripType() string {
+func (x *Click_Packet) GetTripType() uint32 {
 	if x != nil {
 		return x.TripType
 	}
-	return ""
+	return 0
 }
 
 func (x *Click_Packet) GetDomain() string {
@@ -307,16 +307,16 @@ const file_click_packet_click_packet_proto_rawDesc = "" +
 	"\tleaveDate\x18\x02 \x01(\tR\tleaveDate\x12\x1a\n" +
 	"\bhomeDate\x18\x03 \x01(\tR\bhomeDate\x12\x16\n" +
 	"\x06adults\x18\x04 \x01(\rR\x06adults\x12\"\n" +
-	"\fchildrenAges\x18\x05 \x01(\tR\fchildrenAges\x12\x1c\n" +
-	"\tyouthAges\x18\x06 \x01(\tR\tyouthAges\x12\x1e\n" +
+	"\fchildrenAges\x18\x05 \x03(\rR\fchildrenAges\x12\x1c\n" +
+	"\tyouthAges\x18\x06 \x03(\rR\tyouthAges\x12\x1e\n" +
 	"\n" +
-	"ticketType\x18\a \x01(\tR\n" +
+	"ticketType\x18\a \x01(\rR\n" +
 	"ticketType\x12(\n" +
 	"\x0fsearchTimestamp\x18\b \x01(\tR\x0fsearchTimestamp\x12\x0e\n" +
 	"\x02to\x18\t \x01(\tR\x02to\x12\x12\n" +
 	"\x04from\x18\n" +
 	" \x01(\tR\x04from\x12\x1a\n" +
-	"\btripType\x18\v \x01(\tR\btripType\x12\x16\n" +
+	"\btripType\x18\v \x01(\rR\btripType\x12\x16\n" +
 	"\x06domain\x18\f \x01(\tR\x06domain\x123\n" +
 	"\x04legs\x18\x0e \x03(\v2\x1f.click_packet.Click_Packet.LegsR\x04legs\x12\x16\n" +
 	"\x06device\x18\x0f \x01(\tR\x06device\x12<\n" +

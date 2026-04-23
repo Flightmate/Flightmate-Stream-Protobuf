@@ -22,13 +22,13 @@ message Click_Packet {
     string leaveDate = 2;
     string homeDate = 3;
     uint32 adults = 4;
-    string childrenAges = 5;
-    string youthAges = 6;
-    string ticketType = 7;
+    repeated uint32 childrenAges = 5;
+    repeated uint32 youthAges = 6;
+    uint32 ticketType = 7;
     string searchTimestamp = 8;
     string to = 9;
     string from = 10;
-    string tripType = 11;
+    uint32 tripType = 11;
     string domain = 12;
     repeated Legs legs = 14;
     string device = 15;
